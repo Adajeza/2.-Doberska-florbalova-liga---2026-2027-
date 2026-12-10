@@ -1,22 +1,6 @@
-// hlavní script: načte data.json a vykreslí vše
 let data = null;
-
-// fetch data.json; pokud selže, vypíše chybu do konzole
-fetch('data.json')
-  .then(res => {
-    if (!res.ok) throw new Error('data.json nenalezen nebo není přístupný (404)');
-    return res.json();
-  })
-  .then(json => {
-    data = json;
-    setupTabs();
-    renderAll();
-  })
-  .catch(err => {
-    console.error('Chyba při načítání data.json:', err);
-    document.body.insertAdjacentHTML('afterbegin', '<div style="background:#fee; color:#900; padding:10px; text-align:center;">Chyba načtení data.json — zkontroluj soubor v repozitáři. (Konzole má více detailů)</div>');
-  });
-
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(async()=>{try {const {data:row,error}=await db.from('dfl_season').select('data').eq('id',1).single();if(error)throw error;data=row.data;setupTabs();renderAll();}catch(e){document.body.insertAdjacentHTML('afterbegin','<p role="alert">Data ligy se nepodařilo načíst. Obnovte stránku.</p>');console.error(e);}})();
 // ---- UI: záložky ----
 function setupTabs(){
   const buttons = document.querySelectorAll('.tab-button');
@@ -108,7 +92,7 @@ function renderTable(){
 
   let html = '<table><thead><tr><th>Poř.</th><th>Tým</th><th>Zápasy</th><th>V</th><th>VpN</th><th>R</th><th>PpN</th><th>P</th><th>Body</th><th>Skóre</th></tr></thead><tbody>';
   arr.forEach((r,i) => {
-    html += `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.played}</td><td>${r.win}</td><td>${r.otWin}</td><td>${r.draw}</td><td>${r.otLoss}</td><td>${r.loss}</td><td>${r.points}</td><td>${r.gf}:${r.ga}</td></tr>`;
+    html += `<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.played}</td><td>${r.win}</td><td>${r.otWin}</td><td>${r.draw}</td><td>${r.otLoss}</td><td>${r.loss}</td><td>${r.points}</td><td>${r.gf}:${r.ga}</td></tr>`;
   });
   html += '</tbody></table>';
   el.insertAdjacentHTML('beforeend', html);
@@ -129,7 +113,7 @@ function renderResults(){
   ? `${m.homeGoals}:${m.awayGoals} po nájezdech`
   : `${m.homeGoals}:${m.awayGoals}`;
 
-html += `<tr><td>${m.date}</td><td>${m.home}</td><td>${result}</td><td>${m.away}</td></tr>`;
+html += `<tr><td>${esc(m.date)}</td><td>${esc(m.home)}</td><td>${result}</td><td>${esc(m.away)}</td></tr>`;
   });
   html += '</tbody></table>';
   el.insertAdjacentHTML('beforeend', html);
@@ -145,7 +129,7 @@ function renderSchedule(){
   if (!future.length) el.insertAdjacentHTML('beforeend','<p class="small">Žádné naplánované zápasy</p>');
 
   let html = '<table><thead><tr><th>Datum</th><th>Domácí</th><th>Hosté</th></tr></thead><tbody>';
-  future.forEach(m => html += `<tr><td>${m.date}</td><td>${m.home}</td><td>${m.away}</td></tr>`);
+  future.forEach(m => html += `<tr><td>${esc(m.date)}</td><td>${esc(m.home)}</td><td>${esc(m.away)}</td></tr>`);
   html += '</tbody></table>';
   el.insertAdjacentHTML('beforeend', html);
 }
@@ -157,7 +141,7 @@ function renderRosters(){
   el.innerHTML = '<h2>Soupisky</h2>';
 
   data.teams.forEach(team => {
-    let section = `<div><h3>${team.name}</h3>`;
+    let section = `<div><h3>${esc(team.name)}</h3>`;
     section += '<table><thead><tr><th>Číslo</th><th>Příjmení a jméno</th><th>Pozice</th><th>Zápasy</th><th>Góly / Obdržené</th></tr></thead><tbody>';
     team.players.forEach(p => {
       const isG = p.position && p.position.toUpperCase() === 'G';
@@ -165,7 +149,7 @@ function renderRosters(){
       const matches = ('matches' in p) ? p.matches : 0;
       const goals = ('goals' in p) ? p.goals : 0;
       const ga = ('goalsAgainst' in p) ? p.goalsAgainst : 0;
-      section += `<tr><td>${num}</td><td>${p.name}</td><td class="${isG? 'gk':''}">${p.position || ''}</td><td>${matches}</td><td>${isG? ga : goals}</td></tr>`;
+      section += `<tr><td>${esc(num)}</td><td>${esc(p.name)}</td><td class="${isG? 'gk':''}">${esc(p.position || '')}</td><td>${matches}</td><td>${isG? ga : goals}</td></tr>`;
     });
     section += '</tbody></table></div>';
     el.insertAdjacentHTML('beforeend', section);
@@ -203,7 +187,7 @@ function renderScorers(){
   a.name.localeCompare(b.name, 'cs')
 );
   let html = '<table><thead><tr><th>Poř.</th><th>Jméno</th><th>Tým</th><th>Zápasy</th><th>Góly</th></tr></thead><tbody>';
-  list.forEach((p,i) => html += `<tr><td>${i+1}</td><td>${p.name}</td><td>${p.team}</td><td>${p.matches}</td><td>${p.goals}</td></tr>`);
+  list.forEach((p,i) => html += `<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td>${p.matches}</td><td>${p.goals}</td></tr>`);
   html += '</tbody></table>';
   el.insertAdjacentHTML('beforeend', html);
 }
@@ -242,7 +226,7 @@ function renderGoalies(){
 );
 
   let html = '<table><thead><tr><th>Poř.</th><th>Jméno</th><th>Tým</th><th>Zápasy</th><th>Obdržené</th><th>Průměr</th></tr></thead><tbody>';
-  list.forEach((g,i) => html += `<tr><td>${i+1}</td><td class="gk">${g.name}</td><td>${g.team}</td><td>${g.matches}</td><td>${g.goalsAgainst}</td><td>${g.avg.toFixed(2)}</td></tr>`);
+  list.forEach((g,i) => html += `<tr><td>${i+1}</td><td class="gk">${esc(g.name)}</td><td>${esc(g.team)}</td><td>${g.matches}</td><td>${g.goalsAgainst}</td><td>${g.avg.toFixed(2)}</td></tr>`);
   html += '</tbody></table>';
   el.insertAdjacentHTML('beforeend', html);
 }
