@@ -1,0 +1,211 @@
+{
+  "teams": [
+    {
+      "name": "Homolkovi vepři",
+      "players": [
+        { "number": 1, "name": "Veronika Šmídová", "position": "G", "goals": 0, "matches": 25, "goalsAgainst": 188 },
+        { "number": 13, "name": "Adam Ježek", "position": "P", "goals": 122, "matches": 25 },
+        { "number": 6, "name": "Milan Šulc", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 29, "name": "Tomáš Kracík", "position": "P", "goals": 40, "matches": 16 },
+        { "number": 8, "name": "Vojtěch Pop", "position": "P", "goals": 19, "matches": 6 },
+        { "number": 4, "name": "Tomáš Jablonský", "position": "P", "goals": 15, "matches": 11 },
+        { "number": 88, "name": "Jiří Homolka", "position": "P", "goals": 30, "matches": 25 },
+        { "number": 55, "name": "Jan Flegl", "position": "P", "goals": 9, "matches": 2 },
+        { "number": 3, "name": "Milan Poloch", "position": "P", "goals": 19, "matches": 18 },
+        { "number": 46, "name": "Karel Hlaváček", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 77, "name": "Martin Čečetka", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 19, "name": "Miroslav Jašík", "position": "G", "goals": 0, "matches": 0, "goalsAgainst": 0 },
+        { "number": 11, "name": "Petra Ježková", "position": "P", "goals": 2, "matches": 4 },
+        { "number": 83, "name": "Pavel Cindr", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 10, "name": "Tomáš Kopecký", "position": "P", "goals": 16, "matches": 4 },
+        { "number": 96, "name": "Adam Jiruška", "position": "P", "goals": 23, "matches": 6 }
+      ]
+    },
+    {
+      "name": "Hroši",
+      "players": [
+        { "number": 99, "name": "Jan Franc", "position": "G", "goals": 0, "matches": 2, "goalsAgainst": 29 },
+        { "number": 1, "name": "Tereza Svobodová", "position": "G", "goals": 0, "matches": 0, "goalsAgainst": 0 },
+        { "number": 2, "name": "Martin Pašta", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 3, "name": "Jan Flégl", "position": "P", "goals": 15, "matches": 18 },
+        { "number": 5, "name": "Tomáš Dostál", "position": "P", "goals": 8, "matches": 8 },
+        { "number": 6, "name": "Jiří Rozínek", "position": "P", "goals": 22, "matches": 24 },
+        { "number": 7, "name": "Daniel Šmída", "position": "P", "goals": 37, "matches": 23 },
+        { "number": 10, "name": "Jiří Mádr", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 11, "name": "Martin Spanilý", "position": "P", "goals": 29, "matches": 18 },
+        { "number": 13, "name": "Tomáš Pecen", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 27, "name": "Ondřej Svoboda", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 88, "name": "Michal Dostál", "position": "P", "goals": 13, "matches": 6 },
+        { "number": 30, "name": "Luděk Preininger", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 83, "name": "Tomáš Vidlák", "position": "P", "goals": 3, "matches": 6 },
+        { "number": 97, "name": "Adam Šmída", "position": "P", "goals": 36, "matches": 20 }
+      ]
+    },
+    {
+      "name": "Skalka",
+      "players": [
+        { "number": 12, "name": "Filip Umlauf", "position": "P", "goals": 59, "matches": 25 },
+        { "number": 5, "name": "Dominik Umlauf", "position": "P", "goals": 41, "matches": 21 },
+        { "number": 2, "name": "Jindřich Vojnar", "position": "P", "goals": 29, "matches": 10 },
+        { "number": 6, "name": "Tomáš Ehl", "position": "P", "goals": 21, "matches": 15 },
+        { "number": 14, "name": "Matěj Stodůlka", "position": "P", "goals": 24, "matches": 23 },
+        { "number": 7, "name": "Šimon Zelený", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 11, "name": "Matěj Ehl", "position": "P", "goals": 9, "matches": 9 },
+        { "number": 10, "name": "Vladimír Mičian", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 8, "name": "Anna Křížová", "position": "P", "goals": 24, "matches": 25 },
+        { "number": 9, "name": "Jakub Volf", "position": "P", "goals": 3, "matches": 6 },
+        { "number": 7, "name": "Vojtěch Mňuk", "position": "P", "goals": 0, "matches": 2 },
+        { "number": 3, "name": "Jakub Mervart", "position": "P", "goals": 9, "matches": 4 },
+        { "number": 1, "name": "Josef Pohl", "position": "G", "goals": 0, "matches": 15, "goalsAgainst": 156 },
+        { "number": 98, "name": "Dominik Novotný", "position": "G", "goals": 0, "matches": 2, "goalsAgainst": 17 },
+        { "number": 97, "name": "Slavomír Bílek", "position": "G", "goals": 0, "matches": 4, "goalsAgainst": 25 },
+        { "number": 99, "name": "Jakub Matějů", "position": "G", "goals": 0, "matches": 2, "goalsAgainst": 15 }
+      ]
+    },
+    {
+      "name": "Vratné lahve",
+      "players": [
+        { "number": 1, "name": "Jan Bárta", "position": "G", "goals": 0, "matches": 24, "goalsAgainst": 197 },
+        { "number": 11, "name": "Tomáš Bárta", "position": "P", "goals": 58, "matches": 20 },
+        { "number": 47, "name": "Miloslav Pop", "position": "P", "goals": 1, "matches": 2 },
+        { "number": 74, "name": "Filip Matějů", "position": "P", "goals": 61, "matches": 22 },
+        { "number": 13, "name": "Martin Holub", "position": "P", "goals": 45, "matches": 16 },
+        { "number": 69, "name": "Jan Pop", "position": "P", "goals": 19, "matches": 18 },
+        { "number": 51, "name": "Marek Čejpa", "position": "P", "goals": 0, "matches": 0 },
+        { "number": 99, "name": "Jakub Šrámek", "position": "P", "goals": 1, "matches": 6 },
+        { "number": 7, "name": "Radek Hejzlar", "position": "P", "goals": 9, "matches": 14 }
+      ]
+    },
+    {
+      "name": "All-stars",
+      "players": [
+        { "number": 7, "name": "Dominik Dostál", "position": "P", "goals": 100, "matches": 16 },
+        { "number": 21, "name": "Jiří Poul", "position": "P", "goals": 36, "matches": 20 },
+        { "number": 1, "name": "Vojtěch Svoboda", "position": "G", "goals": 0, "matches": 8, "goalsAgainst": 73 },
+        { "number": 9, "name": "Jakub Čtvrtečka", "position": "P", "goals": 5, "matches": 6 },
+        { "number": 37, "name": "Jan Kulhánek", "position": "P", "goals": 1, "matches": 10 },
+        { "number": 38, "name": "Matěj Čtvrtečka", "position": "P", "goals": 8, "matches": 12 },
+        { "number": 38, "name": "Matouš Drašner", "position": "P", "goals": 13, "matches": 10 },
+        { "number": 96, "name": "Jakub Frajvald", "position": "P", "goals": 16, "matches": 8 },
+        { "number": 96, "name": "Adam Balek", "position": "P", "goals": 12, "matches": 2 },
+        { "number": 22, "name": "Eva Brossmannová", "position": "P", "goals": 2, "matches": 2 },
+        { "number": 11, "name": "Matěj Hanis", "position": "P", "goals": 4, "matches": 6 }
+      ]
+    },
+    {
+      "name": "Pop a Šrot",
+      "players": [
+        { "number": 25, "name": "Jiří Verner", "position": "P", "goals": 70, "matches": 23 },
+        { "number": 33, "name": "Tomáš Nosek", "position": "P", "goals": 45, "matches": 19 },
+        { "number": 11, "name": "Jakub Krycner", "position": "P", "goals": 27, "matches": 18 },
+        { "number": 69, "name": "Dominik Barilla", "position": "P", "goals": 29, "matches": 19 },
+        { "number": 50, "name": "Tomáš Kulhánek", "position": "P", "goals": 46, "matches": 17 },
+        { "number": 2, "name": "Šimon Horáček", "position": "P", "goals": 13, "matches": 6 },
+        { "number": 99, "name": "Richard Chaloupka", "position": "P", "goals": 14, "matches": 2 },
+        { "number": 12, "name": "Václav Nosek", "position": "P", "goals": 21, "matches": 17 },
+        { "number": 1, "name": "Andrej Pápeš", "position": "G", "goals": 0, "matches": 19, "goalsAgainst": 148 }
+      ]
+    }
+  ],
+  "matches": [
+    { "date": "2025-10-06", "home": "Hroši", "away": "Skalka", "played": true, "homeGoals": 6, "awayGoals": 10, "playersHome": [3,5,6,11,83,97], "playersAway": [12,5,6,14,8,98], "goalscorers": [] },
+    { "date": "2025-10-06", "home": "Skalka", "away": "Vratné lahve", "played": true, "homeGoals": 5, "awayGoals": 11, "playersHome": [12,5,6,14,8,98], "playersAway": [1,11,47,74,13,7], "goalscorers": [] },
+    { "date": "2025-10-06", "home": "Vratné lahve", "away": "Hroši", "played": true, "homeGoals": 7, "awayGoals": 4, "playersHome": [1,11,47,74,13,7], "playersAway": [3,5,6,11,83,7], "goalscorers": [] },
+
+    { "date": "2025-10-13", "home": "Homolkovi vepři", "away": "All-stars", "played": true, "homeGoals": 19, "awayGoals": 2, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-10-13", "home": "All-stars", "away": "Vratné lahve", "played": true, "homeGoals": 2, "awayGoals": 20, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-10-13", "home": "Vratné lahve", "away": "Homolkovi vepři", "played": true, "homeGoals": 9, "awayGoals": 8, "resultType": "shootout", "winner": "Vratné lahve", "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2025-10-20", "home": "Homolkovi vepři", "away": "Hroši", "played": true, "homeGoals": 15, "awayGoals": 9, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-10-20", "home": "Hroši", "away": "Pop a Šrot", "played": true, "homeGoals": 5, "awayGoals": 14, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-10-20", "home": "Pop a Šrot", "away": "Homolkovi vepři", "played": true, "homeGoals": 7, "awayGoals": 8, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2025-10-27", "home": "Hroši", "away": "Skalka", "played": true, "homeGoals": 6, "awayGoals": 7, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-10-27", "home": "Skalka", "away": "Homolkovi vepři", "played": true, "homeGoals": 10, "awayGoals": 9, "resultType": "shootout", "winner": "Skalka", "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-10-27", "home": "Homolkovi vepři", "away": "Hroši", "played": true, "homeGoals": 10, "awayGoals": 3, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2025-11-03", "home": "Pop a Šrot", "away": "Hroši", "played": true, "homeGoals": 8, "awayGoals": 6, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-11-03", "home": "All-stars", "away": "Pop a Šrot", "played": true, "homeGoals": 10, "awayGoals": 14, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-11-03", "home": "Hroši", "away": "All-stars", "played": true, "homeGoals": 11, "awayGoals": 8, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2025-11-10", "home": "Skalka", "away": "Pop a Šrot", "played": true, "homeGoals": 13, "awayGoals": 15, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-11-10", "home": "All-stars", "away": "Skalka", "played": true, "homeGoals": 10, "awayGoals": 13, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-11-10", "home": "Pop a Šrot", "away": "All-stars", "played": true, "homeGoals": 17, "awayGoals": 5, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2025-11-24", "home": "Homolkovi vepři", "away": "Vratné lahve", "played": true, "homeGoals": 15, "awayGoals": 3, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-11-24", "home": "Vratné lahve", "away": "Pop a Šrot", "played": true, "homeGoals": 2, "awayGoals": 14, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-11-24", "home": "Pop a Šrot", "away": "Homolkovi vepři", "played": true, "homeGoals": 8, "awayGoals": 13, "playersHome": [], "playersAway": [], "goalscorers": [] },
+      
+    { "date": "2025-12-01", "home": "All-stars", "away": "Skalka", "played": true, "homeGoals": 5, "awayGoals": 9, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-12-01", "home": "Homolkovi vepři", "away": "All-stars", "played": true, "homeGoals": 21, "awayGoals": 4, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-12-01", "home": "Skalka", "away": "Homolkovi vepři", "played": true, "homeGoals": 7, "awayGoals": 13, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2025-12-08", "home": "Hroši", "away": "All-stars", "played": true, "homeGoals": 7, "awayGoals": 5, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-12-08", "home": "All-stars", "away": "Vratné lahve", "played": true, "homeGoals": 4, "awayGoals": 15, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-12-08", "home": "Vratné lahve", "away": "Hroši", "played": true, "homeGoals": 10, "awayGoals": 7, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2025-12-15", "home": "Pop a Šrot", "away": "Skalka", "played": true, "homeGoals": 13, "awayGoals": 11, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-12-15", "home": "Vratné lahve", "away": "Pop a Šrot", "played": true, "homeGoals": 8, "awayGoals": 9, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-12-15", "home": "Skalka", "away": "Vratné lahve", "played": true, "homeGoals": 12, "awayGoals": 8, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2025-12-22", "home": "Skalka", "away": "Hroši", "played": true, "homeGoals": 10, "awayGoals": 6, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-12-22", "home": "Homolkovi vepři", "away": "Skalka", "played": true, "homeGoals": 5, "awayGoals": 10, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2025-12-22", "home": "Hroši", "away": "Homolkovi vepři", "played": true, "homeGoals": 6, "awayGoals": 12, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-01-05", "home": "Homolkovi vepři", "away": "All-stars", "played": true, "homeGoals": 13, "awayGoals": 14, "resultType": "shootout", "winner": "All-stars", "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-01-05", "home": "All-stars", "away": "Vratné lahve", "played": true, "homeGoals": 8, "awayGoals": 4, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-01-05", "home": "Vratné lahve", "away": "Homolkovi vepři", "played": true, "homeGoals": 6, "awayGoals": 15, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-01-12", "home": "Homolkovi vepři", "away": "Hroši", "played": true, "homeGoals": 6, "awayGoals": 10, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-01-12", "home": "Pop a Šrot", "away": "Homolkovi vepři", "played": true, "homeGoals": 9, "awayGoals": 11, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-01-12", "home": "Hroši", "away": "Pop a Šrot", "played": true, "homeGoals": 3, "awayGoals": 11, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-01-19", "home": "Hroši", "away": "Vratné lahve", "played": true, "homeGoals": 8, "awayGoals": 11, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-01-19", "home": "Vratné lahve", "away": "Skalka", "played": true, "homeGoals": 8, "awayGoals": 9, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-01-19", "home": "Skalka", "away": "Hroši", "played": true, "homeGoals": 7, "awayGoals": 6, "resultType": "shootout", "winner": "Skalka", "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-01-26", "home": "Pop a Šrot", "away": "Hroši", "played": true, "homeGoals": 11, "awayGoals": 9, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-01-26", "home": "All-stars", "away": "Pop a Šrot", "played": true, "homeGoals": 16, "awayGoals": 12, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-01-26", "home": "Hroši", "away": "All-stars", "played": true, "homeGoals": 8, "awayGoals": 12, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-02-02", "home": "All-stars", "away": "Pop a Šrot", "played": true, "homeGoals": 7, "awayGoals": 16, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-02-02", "home": "Skalka", "away": "All-stars", "played": true, "homeGoals": 8, "awayGoals": 11, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-02-02", "home": "Pop a Šrot", "away": "Skalka", "played": true, "homeGoals": 9, "awayGoals": 5, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-02-09", "home": "Homolkovi vepři", "away": "Vratné lahve", "played": true, "homeGoals": 9, "awayGoals": 13, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-02-09", "home": "Vratné lahve", "away": "Pop a Šrot", "played": true, "homeGoals": 4, "awayGoals": 6, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-02-09", "home": "Pop a Šrot", "away": "Homolkovi vepři", "played": true, "homeGoals": 11, "awayGoals": 10, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-02-16", "home": "All-stars", "away": "Homolkovi vepři", "played": true, "homeGoals": 6, "awayGoals": 23, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-02-16", "home": "Skalka", "away": "All-stars", "played": true, "homeGoals": 12, "awayGoals": 4, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-02-16", "home": "Homolkovi vepři", "away": "Skalka", "played": true, "homeGoals": 12, "awayGoals": 9, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-02-23", "home": "Hroši", "away": "All-stars", "played": true, "homeGoals": 5, "awayGoals": 12, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-02-23", "home": "Vratné lahve", "away": "Hroši", "played": true, "homeGoals": 10, "awayGoals": 3, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-02-23", "home": "All-stars", "away": "Vratné lahve", "played": true, "homeGoals": 13, "awayGoals": 8, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-03-02", "home": "Vratné lahve", "away": "Pop a Šrot", "played": true, "homeGoals": 10, "awayGoals": 6, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-02", "home": "Pop a Šrot", "away": "Skalka", "played": true, "homeGoals": 8, "awayGoals": 9, "resultType": "shootout", "winner": "Skalka", "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-02", "home": "Skalka", "away": "Vratné lahve", "played": true, "homeGoals": 4, "awayGoals": 12, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-03-09", "home": "Homolkovi vepři", "away": "Vratné lahve", "played": true, "homeGoals": 9, "awayGoals": 4, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-09", "home": "Vratné lahve", "away": "Skalka", "played": true, "homeGoals": 8, "awayGoals": 10, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-09", "home": "Skalka", "away": "Homolkovi vepři", "played": true, "homeGoals": 7, "awayGoals": 15, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-03-16", "home": "Hroši", "away": "Pop a Šrot", "played": true, "homeGoals": 5, "awayGoals": 16, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-16", "home": "Pop a Šrot", "away": "Vratné lahve", "played": true, "homeGoals": 9, "awayGoals": 4, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-16", "home": "Vratné lahve", "away": "Hroši", "played": true, "homeGoals": 5, "awayGoals": 8, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-03-23", "home": "All-stars", "away": "Skalka", "played": true, "homeGoals": 12, "awayGoals": 8, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-23", "home": "Skalka", "away": "Hroši", "played": true, "homeGoals": 9, "awayGoals": 13, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-23", "home": "Hroši", "away": "All-stars", "played": true, "homeGoals": 6, "awayGoals": 8, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-03-30", "home": "All-stars", "away": "Homolkovi vepři", "played": true, "homeGoals": 13, "awayGoals": 10, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-30", "home": "Pop a Šrot", "away": "All-stars", "played": true, "homeGoals": 9, "awayGoals": 11, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-03-30", "home": "Homolkovi vepři", "away": "Pop a Šrot", "played": true, "homeGoals": 4, "awayGoals": 5, "playersHome": [], "playersAway": [], "goalscorers": [] },
+
+    { "date": "2026-04-13", "home": "Homolkovi vepři", "away": "Hroši", "played": true, "homeGoals": 9, "awayGoals": 6, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-04-13", "home": "Pop a Šrot", "away": "Skalka", "played": true, "homeGoals": 11, "awayGoals": 5, "playersHome": [], "playersAway": [], "goalscorers": [] },
+    { "date": "2026-04-13", "home": "All-stars", "away": "Vratné lahve", "played": true, "homeGoals": 5, "awayGoals": 0, "playersHome": [], "playersAway": [], "goalscorers": [] }
+  ]
+}
