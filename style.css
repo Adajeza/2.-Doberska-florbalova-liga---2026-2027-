@@ -8,3 +8,4 @@ header .eyebrow{font-size:clamp(12px,2.4vw,16px);letter-spacing:1.3px} .brand{ma
 .team-label i.all-stars{border:3px solid #000;background:#fff;min-width:13px;}
 .roster.all-stars{border-left:6px solid #fff;box-shadow:inset 2px 0 #000,inset 0 0 0 1px #000;}
 .match{background:linear-gradient(to right,var(--home) 50%,var(--away) 50%) bottom/100% 4px no-repeat,linear-gradient(#64748b,#64748b) bottom/100% 5px no-repeat,#fff;}
+.history-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.history-nav button{padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#18181b;cursor:pointer}.history-nav button[aria-pressed=true]{background:#18181b;color:white;border-bottom:3px solid #db2777}.history-archive{padding:16px;border:1px solid #cbd5e1;border-radius:12px}.history-archive a{color:#9d174d;font-weight:bold}

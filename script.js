@@ -1,6 +1,6 @@
 let data = null;
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-(async()=>{try {const {data:row,error}=await db.from('dfl_season').select('data').eq('id',1).single();if(error)throw error;data=row.data;setupTabs();renderAll();}catch(e){document.body.insertAdjacentHTML('afterbegin','<p role="alert">Data ligy se nepodařilo načíst. Obnovte stránku.</p>');console.error(e);}})();
+(async()=>{try {const {data:row,error}=await db.from('dfl_season').select('data').eq('id',1).single();if(error)throw error;data=row.data;setupTabs();renderAll();renderHistory(data);}catch(e){document.body.insertAdjacentHTML('afterbegin','<p role="alert">Data ligy se nepodařilo načíst. Obnovte stránku.</p>');console.error(e);}})();
 // ---- UI: záložky ----
 function setupTabs(){
   const buttons = document.querySelectorAll('.tab-button');
@@ -8,7 +8,7 @@ function setupTabs(){
     btn.addEventListener('click', () => {
       buttons.forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(s => s.style.display = 'none');
-      btn.classList.add('active');
+      btn.classList.add('active');document.getElementById('next-day').style.display=btn.dataset.tab==='tab-history'?'none':'';
       const id = btn.dataset.tab;
       const el = document.getElementById(id);
       if (el) el.style.display = 'block';
