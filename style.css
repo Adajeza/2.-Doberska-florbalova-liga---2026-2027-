@@ -1,76 +1,10 @@
-:root{
-  --pink:#ff66a3;
-  --pink-active:#ff1493;
-  --muted:#666;
-  --card-bg:#ffffff;
-  --page-bg:#f4f6f8;
-  --border:#e1e6ea;
-}
+:root{--ink:#172033;--pink:#db2777;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}header{background:#171923;color:white;border-bottom:4px solid #ec4899;padding:24px max(16px,calc((100% - 1120px)/2)) 0}.brand{display:flex;align-items:center;gap:15px;margin-bottom:22px}.brand-mark{background:#db2777;border-radius:12px;padding:12px;font-size:25px;font-weight:900;letter-spacing:-2px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:#db2777}header .eyebrow{color:#f9a8d4}h1{font-size:clamp(22px,4vw,36px);line-height:1.15;margin:4px 0}nav{display:flex;gap:5px;flex-wrap:wrap}button{font:inherit;cursor:pointer}nav button{background:transparent;color:#e2e8f0;border:0;border-radius:8px 8px 0 0;padding:13px 18px;font-weight:700}nav button.active{background:#db2777;color:white}nav button:hover{background:#414454}button:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:3px solid #db2777;outline-offset:2px}main{max-width:1160px;margin:auto;padding:24px 20px}h2{font-size:25px;margin:0 0 12px;letter-spacing:-.6px}h3{font-size:17px;margin:16px 0 10px}.sub{color:var(--muted);margin:0 0 16px}.tab-content{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #17203308}#next-day{background:#fff;border:1px solid var(--line);border-top:4px solid var(--pink);border-radius:16px;padding:20px;margin-bottom:20px}#next-day h2{margin:5px 0}.next-date{font-weight:700;color:var(--muted);margin-bottom:12px}.next-matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:14px 12px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(to right,var(--home) 50%,var(--away) 50%) bottom/100% 4px no-repeat,#fff;margin-bottom:8px}.match>div:last-child{text-align:right}.match>div:last-child .team-label{justify-content:flex-end}.score{font-weight:900;font-size:23px;text-align:center;white-space:nowrap}.score small{display:block;font-size:10px;color:var(--muted);font-weight:600}.team-label{display:inline-flex;align-items:center;gap:8px;text-align:left;font-weight:650;max-width:100%}.team-label i{width:13px;height:20px;flex:none;border-radius:4px;background:var(--team);border:1px solid #64748b66}.team-label span{overflow-wrap:anywhere}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}th{background:#edf1f6;color:#475569;font-size:12px;white-space:nowrap}tbody tr:nth-child(even){background:#f8fafc}tbody tr:last-child td{border-bottom:0}#tab-tabulka td:nth-child(2),#tab-soupisky td:nth-child(2),#tab-strelci td:nth-child(2),#tab-golmani td:nth-child(2){text-align:left}#tab-tabulka td:nth-child(9),#tab-strelci td:last-child,#tab-golmani td:last-child{font-weight:900;color:#be185d}#tab-tabulka tbody tr:nth-child(-n+3) td:first-child{font-weight:900;background:#fdf0d0}.roster{border:1px solid var(--line);border-left:6px solid var(--team);border-radius:10px;margin:12px 0;overflow:hidden}.roster summary{cursor:pointer;padding:15px;background:#f8fafc;font-weight:750}.roster summary>span:last-child{float:right;color:var(--muted);font-size:12px}.roster .table-scroll{border:0;border-radius:0}.gk{color:#9d174d;font-weight:700}.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 22px}.leader{border:1px solid var(--line);border-top:5px solid #a8a29e;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:#f8fafc}.rank-1{border-top-color:#d4a72c;background:#fffbeb}.rank-2{border-top-color:#94a3b8}.rank-3{border-top-color:#b77949}.medal{font-size:13px;font-weight:700}.leader-value{font-size:34px;font-weight:900;line-height:1}.leader small{color:var(--muted)}footer{text-align:center;padding:24px;color:var(--muted)}@media(max-width:650px){header{padding:16px 12px 0}.brand{margin-bottom:14px}.brand-mark{font-size:20px;padding:10px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}nav button{padding:10px 4px;font-size:13px;border-radius:6px}main{padding:12px 8px}.tab-content,#next-day{padding:13px;border-radius:12px}h2{font-size:21px}th,td{padding:9px 7px;font-size:12px}#tab-tabulka table{min-width:620px}#tab-tabulka th:nth-child(2),#tab-tabulka td:nth-child(2){position:sticky;left:0;background:#fff;box-shadow:2px 0 4px #17203312}#tab-strelci table,#tab-golmani table,#tab-soupisky table{min-width:440px}.podium{grid-template-columns:1fr;gap:7px}.leader{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px}.leader .medal{grid-column:1/-1}.leader-value{grid-column:2;grid-row:2/4;font-size:28px}.leader small{grid-column:1/-1}.match{font-size:12px;gap:6px;padding:12px 8px}.score{font-size:19px}.team-label{gap:5px}.team-label i{width:9px;height:17px}.roster summary{padding:12px 8px}}
 
-*{box-sizing:border-box}
-body{
-  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
-  margin:0; background:var(--page-bg); color:#222;
-  -webkit-font-smoothing:antialiased;
-}
+/* DFL 2.1 – dominantní ligová tabulka */
+header .eyebrow{font-size:clamp(12px,2.4vw,16px);letter-spacing:1.3px} .brand{margin-bottom:14px} header{padding-top:18px} #next-day{margin-top:20px;margin-bottom:0} #tab-tabulka{border-top:5px solid var(--pink)} #tab-tabulka h2{font-size:clamp(25px,4vw,34px)} #tab-tabulka th{background:#242735;color:#fff;font-size:13px} #tab-tabulka td{font-size:16px;padding:14px 10px} #tab-tabulka td:nth-child(2){font-size:17px} #tab-tabulka td:nth-child(9){font-size:22px;background:#fce7f3} #tab-tabulka td:first-child{font-weight:800} #tab-tabulka tbody tr:nth-child(2) td:first-child{background:#e2e8f0} #tab-tabulka tbody tr:nth-child(3) td:first-child{background:#f3ddcb} .mobile-table-note{display:none}
+@media(max-width:650px){#tab-tabulka table{min-width:0} #tab-tabulka th,#tab-tabulka td{padding:10px 4px;font-size:12px} #tab-tabulka td:nth-child(2){font-size:13px} #tab-tabulka td:nth-child(9){font-size:17px} #tab-tabulka th:nth-child(2),#tab-tabulka td:nth-child(2){position:static;background:inherit;box-shadow:none} #tab-tabulka th:nth-child(2){background:#242735} #tab-tabulka:not(.full-table) :is(th,td):nth-child(n+4):nth-child(-n+8){display:none} #tab-tabulka.full-table table{min-width:620px} .mobile-table-note{display:block;margin:10px 0 0;border:1px solid #db2777;background:white;color:#9d174d;border-radius:8px;padding:9px 12px;font-weight:700} }
 
-header{
-  background:var(--pink);
-  color:white;
-  padding:18px 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-header h1{ margin:0 0 10px 0; font-size:20px; }
-
-nav#main-nav{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-nav#main-nav .tab-button{
-  background: white;
-  color: var(--pink);
-  border: none;
-  padding: 10px 16px;
-  font-size:18px;
-  font-weight:700;
-  border-radius:8px 8px 0 0;
-  cursor:pointer;
-  transition: transform .08s ease, background .12s;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-nav#main-nav .tab-button:hover{ transform: translateY(-2px); background:#ffe6f4; }
-nav#main-nav .tab-button.active{
-  background: #ffe6f0;
-  color: var(--pink-active);
-  box-shadow: 0 4px 18px rgba(255,20,147,0.08);
-}
-
-main{ padding:20px; max-width:1100px; margin:0 auto; }
-
-.tab-content{
-  display:none;
-  background:var(--card-bg);
-  padding:18px;
-  border-radius:8px;
-  box-shadow: 0 6px 20px rgba(16,24,40,0.04);
-  border: 1px solid var(--border);
-  margin-bottom:20px;
-}
-
-/* tables */
-table{ width:100%; border-collapse:collapse; margin-top:10px; background:var(--card-bg); }
-th, td{ border:1px solid var(--border); padding:10px; text-align:center; font-size:14px; }
-th{ background: linear-gradient(180deg,#ffeff8,#ffe6f4); color:var(--pink-active); font-weight:700; }
-tr:nth-child(even) td{ background:#fafafa; }
-
-/* team sections */
-#tab-soupisky > div { margin-bottom:18px; }
-.gk { color:#c0392b; font-weight:700; }
-
-/* responsive */
-@media (max-width:720px){
-  nav#main-nav .tab-button{ font-size:15px; padding:8px 10px; }
-  th, td{ font-size:13px; padding:8px; }
-}
-footer{ text-align:center; padding:12px 0; color:var(--muted); }
+/* Výrazné označení All-Stars */
+.team-label i.all-stars{border:3px solid #000;background:#fff;min-width:13px;}
+.roster.all-stars{border-left:6px solid #fff;box-shadow:inset 2px 0 #000,inset 0 0 0 1px #000;}
+.match{background:linear-gradient(to right,var(--home) 50%,var(--away) 50%) bottom/100% 4px no-repeat,linear-gradient(#64748b,#64748b) bottom/100% 5px no-repeat,#fff;}

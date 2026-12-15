@@ -25,6 +25,7 @@ function setupTabs(){
 
 // ---- Všechny render funkce ----
 function renderAll(){
+  renderNextDay();
   renderTable();
   renderResults();
   renderSchedule();
@@ -37,7 +38,7 @@ function renderAll(){
 function renderTable(){
   const el = document.getElementById('tab-tabulka');
   if (!data || !el) return;
-  el.innerHTML = '<h2>Tabulka</h2>';
+  el.innerHTML = '<h2>Ligová tabulka</h2><p class="sub">Pořadí týmů v sezóně 2026/2027</p>'; 
 
   // init stats
   const stats = {};
@@ -92,10 +93,16 @@ function renderTable(){
 
   let html = '<table><thead><tr><th>Poř.</th><th>Tým</th><th>Zápasy</th><th>V</th><th>VpN</th><th>R</th><th>PpN</th><th>P</th><th>Body</th><th>Skóre</th></tr></thead><tbody>';
   arr.forEach((r,i) => {
-    html += `<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.played}</td><td>${r.win}</td><td>${r.otWin}</td><td>${r.draw}</td><td>${r.otLoss}</td><td>${r.loss}</td><td>${r.points}</td><td>${r.gf}:${r.ga}</td></tr>`;
+    html += `<tr><td>${i+1}</td><td>${teamLabel(r.name)}</td><td>${r.played}</td><td>${r.win}</td><td>${r.otWin}</td><td>${r.draw}</td><td>${r.otLoss}</td><td>${r.loss}</td><td>${r.points}</td><td>${r.gf}:${r.ga}</td></tr>`;
   });
   html += '</tbody></table>';
-  el.insertAdjacentHTML('beforeend', html);
+  el.insertAdjacentHTML('beforeend', '<div class="table-scroll" tabindex="0">'+html+'</div>');
+  const toggle = document.createElement('button');
+  toggle.className = 'mobile-table-note';
+  toggle.textContent = 'Zobrazit všechny sloupce';
+  toggle.setAttribute('aria-expanded','false');
+  toggle.addEventListener('click',()=>{const full=el.classList.toggle('full-table');toggle.textContent=full?'Zobrazit stručnou tabulku':'Zobrazit všechny sloupce';toggle.setAttribute('aria-expanded',String(full));});
+  el.appendChild(toggle);
 }
 
 // --- VÝSLEDKY (odehrané) ---
@@ -107,31 +114,12 @@ function renderResults(){
   const played = data.matches.filter(m => m.played).sort((a,b) => new Date(b.date) - new Date(a.date));
   if (!played.length) el.insertAdjacentHTML('beforeend','<p class="small">Žádné odehrané zápasy</p>');
 
-  let html = '<table><thead><tr><th>Datum</th><th>Domácí</th><th>Výsledek</th><th>Hosté</th></tr></thead><tbody>';
-  played.forEach(m => {
-    const result = m.resultType === 'shootout'
-  ? `${m.homeGoals}:${m.awayGoals} po nájezdech`
-  : `${m.homeGoals}:${m.awayGoals}`;
-
-html += `<tr><td>${esc(m.date)}</td><td>${esc(m.home)}</td><td>${result}</td><td>${esc(m.away)}</td></tr>`;
-  });
-  html += '</tbody></table>';
-  el.insertAdjacentHTML('beforeend', html);
+  el.insertAdjacentHTML('beforeend', matchGroups(played));
 }
-
-// --- ROZPIS (neodehrané) ---
 function renderSchedule(){
-  const el = document.getElementById('tab-rozpis');
-  if (!data || !el) return;
-  el.innerHTML = '<h2>Rozpis</h2>';
-
-  const future = data.matches.filter(m => !m.played).sort((a,b) => new Date(a.date) - new Date(b.date));
-  if (!future.length) el.insertAdjacentHTML('beforeend','<p class="small">Žádné naplánované zápasy</p>');
-
-  let html = '<table><thead><tr><th>Datum</th><th>Domácí</th><th>Hosté</th></tr></thead><tbody>';
-  future.forEach(m => html += `<tr><td>${esc(m.date)}</td><td>${esc(m.home)}</td><td>${esc(m.away)}</td></tr>`);
-  html += '</tbody></table>';
-  el.insertAdjacentHTML('beforeend', html);
+  const el=document.getElementById('tab-rozpis');
+  const future=data.matches.filter(m=>!m.played).sort((a,b)=>a.date.localeCompare(b.date));
+  el.innerHTML='<h2>Rozpis zápasů</h2>'+ (future.length?matchGroups(future):'<p>Žádné naplánované zápasy</p>');
 }
 
 // --- SOUPISKY ---
@@ -141,7 +129,7 @@ function renderRosters(){
   el.innerHTML = '<h2>Soupisky</h2>';
 
   data.teams.forEach(team => {
-    let section = `<div><h3>${esc(team.name)}</h3>`;
+    let section = `<details class="roster ${teamColor(team.name)==='#FFFFFF'?'all-stars':''}" style="--team:${teamColor(team.name)}"><summary>${teamLabel(team.name)} <span>${team.players.length} hráčů</span></summary><div class="table-scroll" tabindex="0">`;
     section += '<table><thead><tr><th>Číslo</th><th>Příjmení a jméno</th><th>Pozice</th><th>Zápasy</th><th>Góly / Obdržené</th></tr></thead><tbody>';
     team.players.forEach(p => {
       const isG = p.position && p.position.toUpperCase() === 'G';
@@ -151,7 +139,7 @@ function renderRosters(){
       const ga = ('goalsAgainst' in p) ? p.goalsAgainst : 0;
       section += `<tr><td>${esc(num)}</td><td>${esc(p.name)}</td><td class="${isG? 'gk':''}">${esc(p.position || '')}</td><td>${matches}</td><td>${isG? ga : goals}</td></tr>`;
     });
-    section += '</tbody></table></div>';
+    section += '</tbody></table></div></details>';
     el.insertAdjacentHTML('beforeend', section);
   });
 }
@@ -186,10 +174,11 @@ function renderScorers(){
   a.matches - b.matches ||
   a.name.localeCompare(b.name, 'cs')
 );
+  el.insertAdjacentHTML('beforeend', podium(list, false));
   let html = '<table><thead><tr><th>Poř.</th><th>Jméno</th><th>Tým</th><th>Zápasy</th><th>Góly</th></tr></thead><tbody>';
-  list.forEach((p,i) => html += `<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td>${p.matches}</td><td>${p.goals}</td></tr>`);
+  list.forEach((p,i) => html += `<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${teamLabel(p.team)}</td><td>${p.matches}</td><td>${p.goals}</td></tr>`);
   html += '</tbody></table>';
-  el.insertAdjacentHTML('beforeend', html);
+  el.insertAdjacentHTML('beforeend', '<div class="table-scroll" tabindex="0">'+html+'</div>');
 }
 
 // --- GÓLMANI ---
@@ -225,9 +214,18 @@ function renderGoalies(){
   a.name.localeCompare(b.name, 'cs')
 );
 
+  el.insertAdjacentHTML('beforeend', podium(list, true));
   let html = '<table><thead><tr><th>Poř.</th><th>Jméno</th><th>Tým</th><th>Zápasy</th><th>Obdržené</th><th>Průměr</th></tr></thead><tbody>';
-  list.forEach((g,i) => html += `<tr><td>${i+1}</td><td class="gk">${esc(g.name)}</td><td>${esc(g.team)}</td><td>${g.matches}</td><td>${g.goalsAgainst}</td><td>${g.avg.toFixed(2)}</td></tr>`);
+  list.forEach((g,i) => html += `<tr><td>${i+1}</td><td class="gk">${esc(g.name)}</td><td>${teamLabel(g.team)}</td><td>${g.matches}</td><td>${g.goalsAgainst}</td><td>${g.avg.toFixed(2)}</td></tr>`);
   html += '</tbody></table>';
-  el.insertAdjacentHTML('beforeend', html);
+  el.insertAdjacentHTML('beforeend', '<div class="table-scroll" tabindex="0">'+html+'</div>');
 }
 
+
+function teamColor(name){return ({'homolkovi vepři':'#FF33CC','vepři':'#FF33CC','ybalgyn team':'#F79646','kohouti studnice':'#FFFF00','hroši':'#92D050','skalka':'#FF0000','vratné lahve':'#000000','all-stars':'#FFFFFF','pop a šrot':'#7030A0'})[String(name).toLowerCase()]||'#94a3b8';}
+function teamLabel(name){return `<span class="team-label"><i class="${teamColor(name)==='#FFFFFF'?'all-stars':''}" style="--team:${teamColor(name)}"></i><span>${esc(name)}</span></span>`;}
+function dateLabel(date){const d=new Date(date+'T12:00:00');return isNaN(d)?esc(date):d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function matchCard(m){return `<article class="match" style="--home:${teamColor(m.home)};--away:${teamColor(m.away)}"><div>${teamLabel(m.home)}</div><div class="score">${m.played?esc(m.homeGoals)+':'+esc(m.awayGoals):'VS'}${m.played&&m.resultType==='shootout'?'<small>po nájezdech</small>':''}</div><div>${teamLabel(m.away)}</div></article>`;}
+function matchGroups(matches){const groups=new Map();matches.forEach(m=>{if(!groups.has(m.date))groups.set(m.date,[]);groups.get(m.date).push(m);});return [...groups].map(([d,ms])=>`<div class="match-day"><h3>${dateLabel(d)}</h3>${ms.map(matchCard).join('')}</div>`).join('');}
+function renderNextDay(){const el=document.getElementById('next-day');const future=data.matches.filter(m=>!m.played).sort((a,b)=>a.date.localeCompare(b.date));if(!future.length){el.hidden=true;return;}const d=future[0].date;el.innerHTML=`<div class="eyebrow">ZÁPASOVÉ CENTRUM</div><h2>Nejbližší hrací den</h2><div class="next-date">${dateLabel(d)}</div><div class="next-matches">${future.filter(m=>m.date===d).map(matchCard).join('')}</div>`;}
+function podium(list,goalie){return `<div class="podium">${list.slice(0,3).map((p,i)=>`<article class="leader rank-${i+1}"><div class="medal">${['🥇','🥈','🥉'][i]} ${i+1}. místo</div><strong>${esc(p.name)}</strong>${teamLabel(p.team)}<div class="leader-value">${goalie?p.avg.toFixed(2):p.goals}</div><small>${goalie?'obdržených na zápas':'gólů'} · ${p.matches} záp.</small></article>`).join('')}</div>`;}
