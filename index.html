@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>2. ročník Doberské florbalové ligy | 2026/2027</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    #main-nav .admin-link {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      margin-left:auto; padding:0 16px; min-height:44px; align-self:center;
+      border:1px solid #f472b6; border-radius:9px; color:#fbcfe8;
+      font-size:15px; font-weight:700; text-decoration:none;
+    }
+    #main-nav .admin-link:hover {background:#fbcfe8; color:#18181b}
+    #main-nav .admin-link:focus-visible {outline:3px solid white; outline-offset:2px}
+    @media(max-width:650px){
+      #main-nav .admin-link {grid-column:span 2; margin:0; font-size:14px}
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -16,7 +29,15 @@
       <button class="tab-button" data-tab="tab-soupisky">Soupisky</button>
       <button class="tab-button" data-tab="tab-strelci">Střelci</button>
       <button class="tab-button" data-tab="tab-golmani">Brankáři</button>
-    <button class="tab-button" data-tab="tab-history">Historie DFL</button></nav>
+    <button class="tab-button" data-tab="tab-history">Historie DFL</button>
+      <a class="admin-link" href="admin.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="12" rx="3"/>
+          <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
+        </svg>
+        Administrace
+      </a>
+    </nav>
   </header>
 
   <main>
