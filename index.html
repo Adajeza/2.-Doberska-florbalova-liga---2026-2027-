@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>2. ročník Doberské florbalové ligy | 2026/2027</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=311" />
   <style>
     #main-nav .admin-link {
       display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -50,12 +50,16 @@
     <section id="tab-history" class="tab-content"></section><section id="next-day" aria-label="Nejbližší hrací den"></section>
   </main>
 
+  <dialog id="detail" aria-labelledby="headline">
+    <div class="toolbar"><button id="previous">← Zpět</button><button id="dismiss">Zavřít ×</button></div>
+    <div id="sheet"></div>
+  </dialog>
   <footer>
     <small>Doberská florbalová liga — 2. ročník — sezóna 2026/2027</small>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script src="history.js"></script><script src="script.js?v=3"></script>
+  <script src="history.js?v=31"></script><script src="script.js?v=31"></script>
 </body>
 </html>
