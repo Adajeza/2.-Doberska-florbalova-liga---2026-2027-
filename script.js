@@ -245,14 +245,14 @@ function result(m,team){
 function form(team){
  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Prague'});
  const games=data.matches.filter(m=>m.played&&m.date<=today&&[m.home,m.away].includes(team))
-  .sort((a,b)=>a.date.localeCompare(b.date)).slice(-5);
+  .sort((a,b)=>a.date.localeCompare(b.date)).slice(-5).reverse();
  return '<div class="strip">'+games.map(m=>{
   const k=result(m,team),desc=esc(`${labels[k]} · ${dateLabel(m.date)} · ${m.home} ${m.homeGoals}:${m.awayGoals} ${m.away}`);
   return `<button data-game="${data.matches.indexOf(m)}" class="chip ${k}" title="${desc}" aria-label="${desc}">${k}</button>`;
  }).join('')+'</div>';
 }
 function legend(){
- return '<p class="hint"><b>Forma</b> · Posledních 5 zápasů do dneška, nejnovější vpravo. Kliknutím otevřeš detail.</p><div class="legend">'+Object.entries(labels).map(([k,label])=>`<span><b class="chip ${k}">${k}</b> ${label}</span>`).join('')+'</div>';
+ return '<p class="hint"><b>Forma</b> · Posledních 5 zápasů do dneška, nejnovější vlevo. Kliknutím otevřeš detail.</p><div class="legend">'+Object.entries(labels).map(([k,label])=>`<span><b class="chip ${k}">${k}</b> ${label}</span>`).join('')+'</div>';
 }
 const key=name=>name.trim().normalize('NFC').toLocaleLowerCase('cs');
 function playerLink(name,goalie){
