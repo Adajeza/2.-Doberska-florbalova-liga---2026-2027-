@@ -38,59 +38,9 @@ function renderAll(){
 function renderTable(){
   const el = document.getElementById('tab-tabulka');
   if (!data || !el) return;
-  el.innerHTML = '<h2>Ligová tabulka</h2><p class="sub">Pořadí týmů v sezóně 2026/2027</p>'; 
+  el.innerHTML = '<h2>Ligová tabulka</h2><p class="sub">Sezóna 2026/2027 · Kliknutím na tým zobrazíš jeho historii.</p>'; 
 
-  // init stats
-  const stats = {};
-  data.teams.forEach(t => {
-    stats[t.name] = { played:0, win:0, otWin:0, draw:0, otLoss:0, loss:0, points:0, gf:0, ga:0 };
-  });
-
-  data.matches.forEach(m => {
-    if (!m.played) return;
-    const home = m.home, away = m.away;
-    const hg = Number(m.homeGoals), ag = Number(m.awayGoals);
-    if (!(home in stats) || !(away in stats)) return;
-
-    stats[home].played++; stats[away].played++;
-    stats[home].gf += hg; stats[home].ga += ag;
-    stats[away].gf += ag; stats[away].ga += hg;
-
-   if (m.resultType === 'shootout') {
-  if (hg > ag) {
-    stats[home].otWin++;
-    stats[home].points += 2;
-    stats[away].otLoss++;
-    stats[away].points += 1;
-  } else if (hg < ag) {
-    stats[away].otWin++;
-    stats[away].points += 2;
-    stats[home].otLoss++;
-    stats[home].points += 1;
-  }
-} else if (hg > ag) {
-  stats[home].win++;
-  stats[home].points += 3;
-  stats[away].loss++;
-} else if (hg < ag) {
-  stats[away].win++;
-  stats[away].points += 3;
-  stats[home].loss++;
-} else {
-  stats[home].draw++;
-  stats[away].draw++;
-  stats[home].points += 1;
-  stats[away].points += 1;
-}
-  });
-
-  const arr = Object.keys(stats).map(name => {
-    const s = stats[name];
-    return { name, ...s, diff: s.gf - s.ga };
-  });
-
-  arr.sort((a,b) => b.points - a.points || b.diff - a.diff || b.gf - a.gf);
-
+  const arr=standings(data);
   let html = '<table><thead><tr><th>Poř.</th><th>Tým</th><th>Zápasy</th><th>V</th><th>VpN</th><th>R</th><th>PpN</th><th>P</th><th>Body</th><th>Skóre</th><th>Forma</th></tr></thead><tbody>';
   arr.forEach((r,i) => {
     html += `<tr><td>${i+1}</td><td>${teamLabel(r.name)}<div class="compact">${form(r.name)}</div></td><td>${r.played}</td><td>${r.win}</td><td>${r.otWin}</td><td>${r.draw}</td><td>${r.otLoss}</td><td>${r.loss}</td><td>${r.points}</td><td>${r.gf}:${r.ga}</td><td>${form(r.name)}</td></tr>`;
@@ -129,7 +79,7 @@ function renderRosters(){
   el.innerHTML = '<h2>Soupisky</h2>';
 
   data.teams.forEach(team => {
-    let section = `<details class="roster ${teamColor(team.name)==='#FFFFFF'?'all-stars':''}" style="--team:${teamColor(team.name)}"><summary>${teamLabel(team.name)} <span>${team.players.length} hráčů</span></summary><div class="table-scroll" tabindex="0">`;
+    let section = `<details class="roster ${teamColor(team.name)==='#FFFFFF'?'all-stars':''}" style="--team:${teamColor(team.name)}"><summary>${teamLabel(team.name,false)} <span>${team.players.length} hráčů</span></summary><div class="table-scroll" tabindex="0">`;
     section += '<table><thead><tr><th>Číslo</th><th>Příjmení a jméno</th><th>Pozice</th><th>Zápasy</th><th>Góly / Obdržené</th></tr></thead><tbody>';
     team.players.forEach(p => {
       const isG = p.position && p.position.toUpperCase() === 'G';
@@ -223,9 +173,11 @@ function renderGoalies(){
 
 
 function teamColor(name){return ({'homolkovi vepři':'#FF33CC','vepři':'#FF33CC','ybalgyn team':'#F79646','kohouti studnice':'#FFFF00','hroši':'#92D050','skalka':'#FF0000','vratné lahve':'#000000','all-stars':'#FFFFFF','pop a šrot':'#7030A0'})[String(name).toLowerCase()]||'#94a3b8';}
-function teamLabel(name){return `<span class="team-label"><i class="${teamColor(name)==='#FFFFFF'?'all-stars':''}" style="--team:${teamColor(name)}"></i><span>${esc(name)}</span></span>`;}
+function teamLabel(name,clickable=true){
+ if(clickable)return `<button type="button" class="team-link" data-team="${esc(name)}">${teamLabel(name,false)}</button>`;
+ return `<span class="team-label"><i class="${teamColor(name)==='#FFFFFF'?'all-stars':''}" style="--team:${teamColor(name)}"></i><span>${esc(name)}</span></span>`;}
 function dateLabel(date){const d=new Date(date+'T12:00:00');return isNaN(d)?esc(date):d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
-function matchCard(m,details=true){return `<article class="match" style="--home:${teamColor(m.home)};--away:${teamColor(m.away)}"><div>${teamLabel(m.home)}${m.played&&details?`<button class="open-game" data-game="${data.matches.indexOf(m)}" aria-label="Detail utkání ${esc(m.home)} – ${esc(m.away)}">Detail ›</button>`:''}</div><div class="score">${m.played?esc(m.homeGoals)+':'+esc(m.awayGoals):'VS'}${m.played&&m.resultType==='shootout'?'<small>po nájezdech</small>':''}</div><div>${teamLabel(m.away)}</div></article>`;}
+function matchCard(m,details=true){return `<article class="match" style="--home:${teamColor(m.home)};--away:${teamColor(m.away)}"><div>${teamLabel(m.home,!details||!m.played)}${m.played&&details?`<button class="open-game" data-game="${data.matches.indexOf(m)}" aria-label="Detail utkání ${esc(m.home)} – ${esc(m.away)}">Detail ›</button>`:''}</div><div class="score">${m.played?esc(m.homeGoals)+':'+esc(m.awayGoals):'VS'}${m.played&&m.resultType==='shootout'?'<small>po nájezdech</small>':''}</div><div>${teamLabel(m.away,!details||!m.played)}</div></article>`;}
 function matchGroups(matches){const groups=new Map();matches.forEach(m=>{if(!groups.has(m.date))groups.set(m.date,[]);groups.get(m.date).push(m);});return [...groups].map(([d,ms])=>`<div class="match-day"><h3>${dateLabel(d)}</h3>${ms.map(m=>matchCard(m)).join('')}</div>`).join('');}
 function renderNextDay(){const el=document.getElementById('next-day');const future=data.matches.filter(m=>!m.played).sort((a,b)=>a.date.localeCompare(b.date));if(!future.length){el.hidden=true;return;}const d=future[0].date;el.innerHTML=`<div class="eyebrow">ZÁPASOVÉ CENTRUM</div><h2>Nejbližší hrací den</h2><div class="next-date">${dateLabel(d)}</div><div class="next-matches">${future.filter(m=>m.date===d).map(matchCard).join('')}</div>`;}
 function podium(list,goalie){return `<div class="podium">${list.slice(0,3).map((p,i)=>`<article class="leader rank-${i+1}"><div class="medal">${['🥇','🥈','🥉'][i]} ${i+1}. místo</div><strong>${playerLink(p.name,goalie)}</strong>${teamLabel(p.team)}<div class="leader-value">${goalie?p.avg.toFixed(2):p.goals}</div><small>${goalie?'obdržených na zápas':'gólů'} · ${p.matches} záp.</small></article>`).join('')}</div>`;}
@@ -314,16 +266,89 @@ const modal=document.getElementById('detail'),stack=[];
 function showDetail(){
  const item=stack.at(-1);
  document.getElementById('previous').hidden=stack.length<2;
- document.getElementById('sheet').innerHTML=item.profile?profile(item.profile,item.role==='G'):game(data.matches[item.game]);
+ document.getElementById('sheet').innerHTML=item.team?teamProfile(item.team):item.profile?profile(item.profile,item.role==='G'):game(data.matches[item.game]);
  if(!modal.open)modal.showModal();
  document.getElementById('dismiss').focus();
  modal.scrollTop=0;
 }
-function refreshProfile(){if(stack.at(-1)?.profile)showDetail();}
+function refreshProfile(){if(stack.at(-1)?.profile||stack.at(-1)?.team)showDetail();}
 document.addEventListener('click',event=>{
- const button=event.target.closest('[data-game],[data-profile]');
+ const button=event.target.closest('[data-game],[data-profile],[data-team]');
  if(button){stack.push({...button.dataset});showDetail();}
 });
 document.getElementById('previous').onclick=()=>{stack.pop();showDetail();};
 document.getElementById('dismiss').onclick=()=>modal.close();
 modal.onclose=()=>{stack.length=0;};
+
+function standings(season){
+  // init stats
+  const stats = {};
+  season.teams.forEach(t => {
+    stats[t.name] = { played:0, win:0, otWin:0, draw:0, otLoss:0, loss:0, points:0, gf:0, ga:0 };
+  });
+
+  season.matches.forEach(m => {
+    if (!m.played) return;
+    const home = m.home, away = m.away;
+    const hg = Number(m.homeGoals), ag = Number(m.awayGoals);
+    if (!(home in stats) || !(away in stats)) return;
+
+    stats[home].played++; stats[away].played++;
+    stats[home].gf += hg; stats[home].ga += ag;
+    stats[away].gf += ag; stats[away].ga += hg;
+
+   if (m.resultType === 'shootout' || m.resultType==='overtime') {
+  if (season===archive ? m.winner===home : hg > ag) {
+    stats[home].otWin++;
+    stats[home].points += 2;
+    stats[away].otLoss++;
+    stats[away].points += 1;
+  } else if (season===archive ? m.winner!==home : hg < ag) {
+    stats[away].otWin++;
+    stats[away].points += 2;
+    stats[home].otLoss++;
+    stats[home].points += 1;
+  }
+} else if (hg > ag) {
+  stats[home].win++;
+  stats[home].points += 3;
+  stats[away].loss++;
+} else if (hg < ag) {
+  stats[away].win++;
+  stats[away].points += 3;
+  stats[home].loss++;
+} else {
+  stats[home].draw++;
+  stats[away].draw++;
+  stats[home].points += 1;
+  stats[away].points += 1;
+}
+  });
+
+  const arr = Object.keys(stats).map(name => {
+    const s = stats[name];
+    return { name, ...s, diff: s.gf - s.ga };
+  });
+
+  arr.sort((a,b) => b.points - a.points || b.diff - a.diff || b.gf - a.gf);
+
+ return arr;
+}
+function teamProfile(name){
+ let html=`<div class="eyebrow">HISTORIE TÝMU</div><h2 id="headline">${teamLabel(name,false)}</h2>`;
+ for(const [year,s] of [['2026/2027',data],['2025/2026',archive]]){
+  if(!s){html+=s===false?'<p>Archiv se nepodařilo načíst.</p>':'<p>Načítání archivu…</p>';continue;}
+  const rows=standings(s),i=rows.findIndex(t=>key(t.name)===key(name)),r=rows[i];
+  if(!r){html+=`<p>${year} · Tým se nezúčastnil.</p>`;continue;}
+  const games=s.matches.filter(m=>m.played&&[m.home,m.away].includes(r.name)).reverse().sort((a,b)=>b.date.localeCompare(a.date));
+  const stats=[['Zápasy',r.played],['Body',r.points],['Skóre',r.gf+':'+r.ga],['Výhry',r.win],['Výhry po nájezdech',r.otWin],['Remízy',r.draw],['Prohry po nájezdech',r.otLoss],['Prohry',r.loss],['Rozdíl skóre',(r.diff>0?'+':'')+r.diff]];
+  html+=`<section class="season"><div class="eyebrow">${year} · ${s===data?'PRŮBĚŽNĚ':'KONEČNÉ POŘADÍ'}</div>
+  <h3>${r.played?(i+1)+'. místo z '+rows.length+' týmů':'Bez odehraného zápasu'}</h3>
+  <dl>${stats.map(([label,n])=>`<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl>
+  ${games.length?`<details><summary>Výsledky (${games.length})</summary>${games.map(m=>{
+   const tag=s===data?'button':'div';
+   return `<${tag} class="appearance" ${s===data?'data-game="'+data.matches.indexOf(m)+'"':''}><small>${dateLabel(m.date)}</small>${esc(m.home)} ${esc(m.homeGoals)}:${esc(m.awayGoals)} ${esc(m.away)}${m.resultType==='shootout'?' po nájezdech':''}</${tag}>`;
+  }).join('')}</details>`:''}</section>`;
+ }
+ return html;
+}

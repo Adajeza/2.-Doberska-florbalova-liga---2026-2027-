@@ -61,3 +61,14 @@ dialog::backdrop{background:#111827ad}
 }
 .chip.VN,.chip.PN{border-radius:50%;width:30px;flex:none}
 @media(max-width:900px){.chip.VN,.chip.PN{width:26px}}
+.team-link{font:inherit;text-align:inherit;background:none;border:0;color:inherit;padding:0;max-width:100%}
+.team-link .team-label span{text-decoration:underline;text-decoration-color:#c3cad6;text-underline-offset:4px}
+.team-link:hover{color:#ac155b}
+.season{padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.season h3{margin:3px 0;font-size:21px}
+.season dl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
+.season dl div{display:flex;flex-direction:column;justify-content:space-between;text-align:center;border-radius:8px;padding:7px 2px;background:#f1f5f9}
+.season dl div:nth-child(-n+3){background:#fce7f3;color:#921346}
+.season dt{font-size:12px}
+.season dd{font-size:18px;font-weight:800;margin:0}
+.season summary{font-weight:700;color:#9d174d;cursor:pointer;padding:6px 0}
